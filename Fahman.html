@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>فهمان AI</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #fff;
+      color: #000;
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: -200px;
+      width: 200px;
+      height: 100vh;
+      background-color: #f9f9f9;
+      border-right: 1px solid #ccc;
+      box-shadow: 2px 0 5px rgba(0,0,0,0.05);
+      padding: 20px 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 999;
+      transition: left 0.3s ease-in-out;
+    }
+
+    .sidebar.active {
+      left: 0;
+    }
+
+    .sidebar h3 {
+      margin-bottom: 20px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      flex: 1;
+    }
+
+    .sidebar ul li {
+      margin-bottom: 15px;
+      font-size: 16px;
+      cursor: pointer;
+      color: #333;
+      transition: color 0.3s;
+    }
+
+    .sidebar ul li:hover {
+      color: #000;
+    }
+
+    .upgrade-btn, .logout-btn {
+      background-color: #383838;
+      color: #fff;
+      border: none;
+      padding: 10px 0;
+      width: 100%;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .upgrade-btn:hover {
+      background-color: #0056b3;
+    }
+
+    .logout-btn:hover {
+      background-color: #e60000;
+    }
+
+    .main-layout {
+      margin-left: 0;
+      transition: margin-left 0.3s;
+    }
+
+    .main-layout.shifted {
+      margin-left: 200px;
+    }
+
+    .chat-header {
+      background-color: transparent;
+      text-align: center;
+      padding: 15px;
+      font-size: 24px;
+      border-bottom: 1px solid #ccc;
+      position: relative;
+    }
+
+    .settings-btn {
+      position: absolute;
+      left: 10px;
+      top: 10px;
+      background: none;
+      border: 1px solid #ccc;
+      border-radius: 20px;
+      padding: 5px 10px;
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    .chat-messages {
+      padding: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .message {
+      padding: 10px 15px;
+      margin-bottom: 10px;
+      border-radius: 15px;
+      max-width: 80%;
+      line-height: 1.6;
+    }
+
+    .user-message {
+      background-color: #dcf8c6;
+      align-self: flex-end;
+      margin-right: auto;
+    }
+
+    .bot-message {
+      background-color: #f1f0f0;
+      align-self: flex-start;
+      margin-left: auto;
+    }
+
+    .chat-input {
+      display: flex;
+      border-top: 1px solid #ccc;
+      padding: 10px;
+    }
+
+    .chat-input input {
+      flex: 1;
+      padding: 10px 15px;
+      border: 1px solid #ccc;
+      border-radius: 25px;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .chat-input button {
+      background-color: transparent;
+      color: inherit;
+      border: none;
+      font-size: 22px;
+      padding: 0 15px;
+      cursor: pointer;
+    }
+
+    .overlay-blur {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      backdrop-filter: blur(6px);
+      background: rgba(255, 255, 255, 0.4);
+      z-index: 1000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-box {
+      background: #fff;
+      border: 2px solid #000;
+      border-radius: 12px;
+      padding: 20px;
+      max-width: 90%;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .modal-box p {
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+
+    .modal-box button {
+      padding: 10px 20px;
+      border: 1px solid #000;
+      background: transparent;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div class="sidebar" id="sidebar">
+    <div>
+      <h3>القائمة</h3>
+      <ul>
+        <li onclick="showModal('  Fahman Ai', 'قيد التطوير حالياً')">ما هو Fahman Ai</li>
+        <li onclick="showModal('سياسة الخصوصية', '    قيد التطوير حالياً')">سياسة الخصوصية</li>
+        <li onclick="showModal('الدعم', 'لطرح الفكر والتحسينات يرجى التواصل عبر البريد التالي: fahmanai.suport@gmail.com')">الدعم</li>
+      </ul>
+    </div>
+    <div>
+      <button class="upgrade-btn" onclick="showModal('ترقية الحساب', '  قيد التطوير حالياً')">ترقية الحساب</button>
+        <button class="logout-btn" onclick="showModal(' حالياً الخروج', '  قيد التطوير حالياً ')">تسجيل الخروج</button>
+    </div>
+  </div>
+
+  <div class="main-layout" id="mainLayout">
+    <div class="chat-header">
+      <button class="settings-btn" onclick="toggleSidebar()">⚙️</button>
+      فهمان Ai
+    </div>
+
+    <div id="messages" class="chat-messages">
+      <div class="message bot-message">أهلًا حبي اني مطور من قبل محمد علي حنتاو أسألني أي شي يعجبك!</div>
+    </div>
+
+    <form id="input-area" class="chat-input">
+      <input type="text" id="user-input" placeholder="اكتب سؤالك حبيبي..." autocomplete="off" required />
+      <button type="submit" title="إرسال">&#10148;</button>
+    </form>
+  </div>
+
+  <div id="modalOverlay" class="overlay-blur" style="display: none;">
+    <div class="modal-box">
+      <h3 id="modalTitle"></h3>
+      <p id="modalMessage"></p>
+      <button onclick="closeModal()">إغلاق</button>
+    </div>
+  </div>
+
+  <script>
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const mainLayout = document.getElementById('mainLayout');
+      sidebar.classList.toggle('active');
+      mainLayout.classList.toggle('shifted');
+    }
+
+    function showModal(title, message) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalMessage').textContent = message;
+      document.getElementById('modalOverlay').style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('modalOverlay').style.display = 'none';
+    }
+
+    // سكربت المحادثة
+    const form = document.getElementById('input-area');
+    const input = document.getElementById('user-input');
+    const messages = document.getElementById('messages');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const userText = input.value.trim();
+      if (userText === '') return;
+
+      const userMessage = document.createElement('div');
+      userMessage.className = 'message user-message';
+      userMessage.textContent = userText;
+      messages.appendChild(userMessage);
+
+      input.value = '';
+      messages.scrollTop = messages.scrollHeight;
+
+      const typingIndicator = document.createElement('div');
+      typingIndicator.className = 'message bot-message typing';
+      typingIndicator.textContent = 'جاري الكتابة...';
+      messages.appendChild(typingIndicator);
+      messages.scrollTop = messages.scrollHeight;
+
+      setTimeout(() => {
+        typingIndicator.remove();
+        const botMessage = document.createElement('div');
+        botMessage.className = 'message bot-message';
+        messages.appendChild(botMessage);
+
+        const responseText = getBotResponse(userText);
+        let index = 0;
+
+        const typingEffect = setInterval(() => {
+          if (index < responseText.length) {
+            botMessage.textContent += responseText.charAt(index);
+            index++;
+            messages.scrollTop = messages.scrollHeight;
+          } else {
+            clearInterval(typingEffect);
+          }
+        }, 8);
+      }, 800);
+    });
+
+    function getBotResponse(input) {
+      if (input.includes("شلونك")) return "تمام حبي، إنت شلونك؟";
+      if (input.includes("شسمك")) return "آني اسمي فهمان.";
+
+if (input.includes("منو الصنعك")) return "شخص اسمه محمد علي حنتاو صنعني.";
+      if (input.includes("فهمان اشكر استاذ نوار")) return "أكيد، نشكر أستاذ نوار على دعمه وتحفيزه.";
+      if (input.includes("وينك")) return "موجود حبي، إنت وين؟";
+      return "ما فهمت عليك، عيد السؤال بطريقة ثانية.";
+    }
+  </script>
+</body>
+</html>
